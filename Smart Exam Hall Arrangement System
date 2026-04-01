@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Exam Seating System</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#eef2f7;
+text-align:center;
+}
+
+.container{
+background:white;
+width:400px;
+margin:auto;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+input{
+padding:10px;
+width:200px;
+margin-top:10px;
+}
+
+button{
+padding:10px 20px;
+margin-top:10px;
+background:#3498db;
+color:white;
+border:none;
+border-radius:5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>Student Exam Seating Portal</h2>
+
+<div class="container">
+
+<input type="text" id="reg" placeholder="Enter Register Number">
+
+<br>
+
+<button onclick="checkStudent()">Check Seating</button>
+
+<div id="result" style="margin-top:20px;"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
+const database = {
+"732424149010":{
+seat:19,
+hall:113,
+subject:"Database Management System",
+code:"CS204",
+date:"25-03-2026",
+time:"10:00 AM – 12:00 PM"
+}
+};
+
+function checkStudent(){
+
+let reg=document.getElementById("reg").value;
+
+let data=database[reg];
+
+if(data){
+
+document.getElementById("result").innerHTML=`
+
+<h3>Exam Seating Details</h3>
+
+<p><b>Assigned Seat :</b> ${data.seat}</p>
+
+<p><b>Hall :</b> ${data.hall}</p>
+
+<br>
+
+<p><b>Subject :</b> ${data.subject}</p>
+
+<p><b>Code :</b> ${data.code}</p>
+
+<br>
+
+<p><b>Exam Date :</b> ${data.date}</p>
+
+<p><b>Time :</b> ${data.time}</p>
+
+`;
+
+}else{
+
+document.getElementById("result").innerHTML="Register Number Not Found";
+
+}
+
+}
